@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لمعة | مغسلة السيارات الاحترافية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0A1628;
+    --accent: #00C6FF;
+    --accent2: #0072FF;
+    --gold: #F5C518;
+    --surface: #0D1F3C;
+    --surface2: #112244;
+    --text: #E8F4FD;
+    --text-muted: #7BA3CC;
+    --white: #ffffff;
+    --glow: 0 0 30px rgba(0,198,255,0.4);
+    --glow2: 0 0 60px rgba(0,198,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--primary);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--primary); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 16px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,198,255,0.15);
+    transition: all 0.3s;
+  }
+
+  .logo {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+  }
+
+  .logo span {
+    font-size: 0.7rem;
+    font-weight: 400;
+    display: block;
+    background: linear-gradient(135deg, var(--text-muted), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 3px;
+    text-align: center;
+  }
+
+  nav { display: flex; gap: 6px; align-items: center; }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+    background: rgba(0,198,255,0.1);
+  }
+
+  nav a .nav-icon { font-size: 1.1rem; }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+    color: var(--white) !important;
+    padding: 10px 22px !important;
+    box-shadow: var(--glow);
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 40px rgba(0,198,255,0.6) !important;
+    background: linear-gradient(135deg, #00e5ff, #0091ff) !important;
+  }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,114,255,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(0,198,255,0.1) 0%, transparent 50%),
+      linear-gradient(180deg, #0A1628 0%, #061020 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,198,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,198,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Animated water drops */
+  .drop {
+    position: absolute;
+    width: 3px;
+    border-radius: 50px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    opacity: 0;
+    animation: dropFall linear infinite;
+  }
+
+  @keyframes dropFall {
+    0% { transform: translateY(-20px); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0.3);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 28px;
+    animation: fadeInDown 0.8s ease forwards;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.5); }
+  }
+
+  .hero-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 10px;
+    animation: fadeInUp 0.9s ease 0.2s both;
+  }
+
+  .hero-title .line1 {
+    color: var(--white);
+    display: block;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(0,198,255,0.4));
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 20px auto 40px;
+    line-height: 1.7;
+    animation: fadeInUp 0.9s ease 0.4s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.9s ease 0.6s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--white);
+    padding: 16px 36px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--glow);
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 0 50px rgba(0,198,255,0.6);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 16px 36px;
+    border-radius: 50px;
+    border: 1px solid rgba(0,198,255,0.3);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,198,255,0.08);
+    transform: translateY(-3px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    margin-top: 60px;
+    animation: fadeInUp 0.9s ease 0.8s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* Floating car */
+  .hero-car {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.07;
+    font-size: 22rem;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-20px); }
+  }
+
+  /* ===== SECTIONS COMMON ===== */
+  section { padding: 100px 40px; position: relative; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0.25);
+    color: var(--accent);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .section-title span {
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--surface); }
+
+  .services-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(0,114,255,0.06) 0%, transparent 70%);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,198,255,0.12);
+    border-radius: 24px;
+    padding: 36px 28px;
+    transition: all 0.4s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,198,255,0.35);
+    background: rgba(0,198,255,0.05);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), var(--glow2);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon-wrap {
+    width: 70px; height: 70px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .service-card:nth-child(1) .service-icon-wrap { background: rgba(0,198,255,0.12); }
+  .service-card:nth-child(2) .service-icon-wrap { background: rgba(245,197,24,0.12); }
+  .service-card:nth-child(3) .service-icon-wrap { background: rgba(0,255,150,0.1); }
+  .service-card:nth-child(4) .service-icon-wrap { background: rgba(255,100,100,0.1); }
+  .service-card:nth-child(5) .service-icon-wrap { background: rgba(180,100,255,0.1); }
+  .service-card:nth-child(6) .service-icon-wrap { background: rgba(255,160,50,0.1); }
+
+  .service-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .service-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .price-tag {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .price-unit { font-size: 0.75rem; color: var(--text-muted); }
+
+  .service-book-btn {
+    background: rgba(0,198,255,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(0,198,255,0.25);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .service-book-btn:hover {
+    background: var(--accent);
+    color: var(--primary);
+  }
+
+  /* ===== BOOKING ===== */
+  #booking {
+    background: var(--primary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 70% 50% at 20% 50%, rgba(0,114,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 50%, rgba(0,198,255,0.07) 0%, transparent 60%);
+  }
+
+  .booking-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .booking-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,198,255,0.18);
+    border-radius: 32px;
+    padding: 50px 50px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,198,255,0.15);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    width: 100%;
+    outline: none;
+    direction: rtl;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent);
+    background: rgba(0,198,255,0.06);
+    box-shadow: 0 0 0 3px rgba(0,198,255,0.1);
+  }
+
+  .form-select option { background: var(--surface); }
+
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .time-slot {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,198,255,0.12);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.3s;
+  }
+
+  .time-slot:hover, .time-slot.active {
+    background: rgba(0,198,255,0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .time-slot.booked {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--white);
+    border: none;
+    border-radius: 14px;
+    padding: 18px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 24px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: var(--glow);
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 50px rgba(0,198,255,0.5);
+  }
+
+  /* ===== GALLERY ===== */
+  #gallery { background: var(--surface); }
+
+  .gallery-tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .gallery-tab {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(0,198,255,0.12);
+    border-radius: 50px;
+    padding: 10px 24px;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .gallery-tab.active, .gallery-tab:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: var(--white);
+    border-color: transparent;
+    box-shadow: var(--glow);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    aspect-ratio: 4/3;
+    background: var(--surface2);
+    border: 1px solid rgba(0,198,255,0.1);
+    transition: all 0.3s;
+  }
+
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  .gallery-item-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Simulated gradient backgrounds for gallery items */
+  .gi-1 { background: linear-gradient(135deg, #0a2540 0%, #0a3a6e 100%); }
+  .gi-2 { background: linear-gradient(135deg, #071c30 0%, #0d2d4f 100%); }
+  .gi-3 { background: linear-gradient(135deg, #061828 0%, #0b2540 100%); }
+  .gi-4 { background: linear-gradient(135deg, #0c2140 0%, #113366 100%); }
+  .gi-5 { background: linear-gradient(135deg, #081c35 0%, #0e2e55 100%); }
+  .gi-video { background: linear-gradient(135deg, #0c1a2e 0%, #0a2545 100%); }
+
+  .gallery-item-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,198,255,0.08), rgba(0,114,255,0.05));
+  }
+
+  .gallery-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4), var(--glow2);
+    border-color: rgba(0,198,255,0.3);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,114,255,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 2rem;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .video-play {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .video-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,100,50,0.9);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  /* ===== BRANCHES ===== */
+  #branches { background: var(--primary); }
+
+  .branches-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .branches-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .branch-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,198,255,0.12);
+    border-radius: 20px;
+    padding: 24px 26px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .branch-card.active, .branch-card:hover {
+    border-color: var(--accent);
+    background: rgba(0,198,255,0.06);
+    box-shadow: var(--glow2);
+  }
+
+  .branch-num {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .branch-info { flex: 1; }
+
+  .branch-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .branch-address {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .branch-hours {
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .branch-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .status-open {
+    background: rgba(0,255,150,0.12);
+    color: #00ff96;
+    border: 1px solid rgba(0,255,150,0.25);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .branch-nav-btn {
+    background: rgba(0,198,255,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(0,198,255,0.2);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .branch-nav-btn:hover { background: var(--accent); color: var(--primary); }
+
+  /* Map placeholder */
+  .map-container {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(0,198,255,0.2);
+    background: var(--surface2);
+    position: sticky;
+    top: 100px;
+  }
+
+  .map-visual {
+    height: 500px;
+    position: relative;
+    background: 
+      radial-gradient(circle at 30% 40%, rgba(0,198,255,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 70% 60%, rgba(0,114,255,0.08) 0%, transparent 40%),
+      linear-gradient(135deg, #0a1628 0%, #071020 100%);
+    overflow: hidden;
+  }
+
+  .map-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(0,198,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,198,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Saudi map outline */
+  .saudi-map {
+    position: absolute;
+    inset: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .saudi-outline {
+    font-size: 14rem;
+    opacity: 0.04;
+    filter: drop-shadow(0 0 20px var(--accent));
+  }
+
+  .map-pin {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .map-pin:hover { transform: scale(1.2); }
+
+  .pin-dot {
+    width: 14px; height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 15px var(--accent);
+    animation: pingPulse 2s infinite;
+  }
+
+  .map-pin:nth-child(2) .pin-dot { background: var(--gold); box-shadow: 0 0 15px var(--gold); }
+  .map-pin:nth-child(3) .pin-dot { background: #00ff96; box-shadow: 0 0 15px #00ff96; }
+  .map-pin:nth-child(4) .pin-dot { background: #ff6eb4; box-shadow: 0 0 15px #ff6eb4; }
+  .map-pin:nth-child(5) .pin-dot { background: #ff9a3c; box-shadow: 0 0 15px #ff9a3c; }
+
+  @keyframes pingPulse {
+    0%, 100% { box-shadow: 0 0 8px currentColor; }
+    50% { box-shadow: 0 0 25px currentColor, 0 0 40px currentColor; }
+  }
+
+  .pin-label {
+    background: rgba(0,198,255,0.9);
+    color: var(--primary);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  /* Pin positions */
+  .map-pin:nth-child(1) { top: 35%; left: 45%; }
+  .map-pin:nth-child(2) { top: 45%; left: 38%; }
+  .map-pin:nth-child(3) { top: 28%; left: 42%; }
+  .map-pin:nth-child(4) { top: 55%; left: 50%; }
+  .map-pin:nth-child(5) { top: 38%; left: 60%; }
+
+  .map-legend {
+    padding: 18px 20px;
+    border-top: 1px solid rgba(0,198,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .map-legend-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .map-count {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(0,114,255,0.1) 0%, transparent 60%);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,198,255,0.12);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .contact-card:hover {
+    border-color: rgba(0,198,255,0.35);
+    background: rgba(0,198,255,0.06);
+    transform: translateX(-6px);
+  }
+
+  .contact-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .ci-phone { background: rgba(0,198,255,0.15); }
+  .ci-whatsapp { background: rgba(0,200,81,0.15); }
+  .ci-email { background: rgba(245,197,24,0.12); }
+  .ci-insta { background: rgba(225,48,108,0.12); }
+  .ci-snap { background: rgba(255,252,0,0.1); }
+
+  .contact-detail-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .contact-detail-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .contact-form-wrap {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(0,198,255,0.15);
+    border-radius: 28px;
+    padding: 40px;
+  }
+
+  .contact-form-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060e1a;
+    padding: 50px 40px 30px;
+    border-top: 1px solid rgba(0,198,255,0.1);
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .logo { font-size: 1.8rem; }
+
+  .footer-desc {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-top: 14px;
+  }
+
+  .footer-col-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0,198,255,0.15);
+  }
+
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .social-links { display: flex; gap: 12px; margin-top: 20px; }
+
+  .social-link {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,198,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .social-link:hover {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-color: transparent;
+    transform: translateY(-3px);
+  }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .footer-copy span { color: var(--accent); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== NOTIFICATION ===== */
+  .notification {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    padding: 16px 30px;
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--glow), 0 20px 60px rgba(0,0,0,0.4);
+    z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .notification.show { transform: translateX(-50%) translateY(0); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    header { padding: 14px 20px; }
+    nav { display: none; }
+    section { padding: 70px 20px; }
+    .form-grid, .contact-form-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .branches-layout { grid-template-columns: 1fr; }
+    .map-container { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr 1fr; }
+    .time-slots { grid-template-columns: repeat(3, 1fr); }
+    .hero-stats { gap: 24px; }
+    .hero-stats .stat-num { font-size: 1.6rem; }
+    .booking-form { padding: 30px 24px; }
+  }
+
+  /* Mobile nav toggle */
+  .menu-btn {
+    display: none;
+    background: rgba(0,198,255,0.1);
+    border: 1px solid rgba(0,198,255,0.25);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 900px) {
+    .menu-btn { display: flex; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Water drops -->
+<div id="drops-container" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="logo">
+    لمعة
+    <span>CAR WASH PRO</span>
+  </div>
+  <nav>
+    <a href="#services" class="nav-link"><span class="nav-icon">✨</span> أنواع الغسيل</a>
+    <a href="#booking" class="nav-link"><span class="nav-icon">📅</span> حجز موعد</a>
+    <a href="#gallery" class="nav-link"><span class="nav-icon">🖼️</span> المعرض</a>
+    <a href="#branches" class="nav-link"><span class="nav-icon">📍</span> الفروع</a>
+    <a href="#contact" class="nav-link nav-cta"><span class="nav-icon">💬</span> تواصل معنا</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMobileMenu()">☰</button>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-car">🚗</div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ الأفضل في المملكة العربية السعودية</div>
+    <h1 class="hero-title">
+      <span class="line1">اجعل سيارتك</span>
+      <span class="line2">تلمع كالجديدة</span>
+    </h1>
+    <p class="hero-sub">خدمة غسيل احترافية بأحدث التقنيات — نصل إليك أينما كنت أو زرنا في أحد فروعنا المنتشرة في أرجاء المملكة</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">📅 احجز موعدك الآن</a>
+      <a href="#services" class="btn-secondary">✨ استكشف خدماتنا</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" data-target="15000">0</div>
+        <div class="stat-label">عميل راضٍ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="12">0</div>
+        <div class="stat-label">فرع في المملكة</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="8">0</div>
+        <div class="stat-label">سنوات خبرة</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="98">0</div>
+        <div class="stat-label">% رضا العملاء</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-bg"></div>
+  <div class="section-header reveal">
+    <div class="section-tag">✨ خدماتنا</div>
+    <h2 class="section-title">أنواع <span>الغسيل</span></h2>
+    <p class="section-desc">نقدم باقات متنوعة تناسب جميع الاحتياجات وأنواع السيارات بأسعار تنافسية</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">💧</div>
+      <div class="service-name">غسيل خارجي سريع</div>
+      <div class="service-desc">غسيل خارجي كامل بالماء والرغوة عالية الضغط مع تجفيف احترافي. مدة 20 دقيقة.</div>
+      <div class="service-price">
+        <div>
+          <div class="price-tag">35 ر.س</div>
+          <div class="price-unit">/ جلسة واحدة</div>
+        </div>
+        <button class="service-book-btn" onclick="scrollToBooking('خارجي سريع')">احجز الآن</button>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">⭐</div>
+      <div class="service-name">الباقة المتكاملة</div>
+      <div class="service-desc">غسيل خارجي + داخلي + تنظيف المقاعد والسجاد + تلميع الزجاج. مدة 75 دقيقة.</div>
+      <div class="service-price">
+        <div>
+          <div class="price-tag">120 ر.س</div>
+          <div class="price-unit">/ جلسة واحدة</div>
+        </div>
+        <button class="service-book-btn" onclick="scrollToBooking('الباقة المتكاملة')">احجز الآن</button>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">🏆</div>
+      <div class="service-name">تلميع البولش</div>
+      <div class="service-desc">إزالة الخدوش السطحية وإعادة لمعان الطلاء باستخدام ماكينات البولش الاحترافية.</div>
+      <div class="service-price">
+        <div>
+          <div class="price-tag">280 ر.س</div>
+          <div class="price-unit">/ جلسة واحدة</div>
+        </div>
+        <button class="service-book-btn" onclick="scrollToBooking('تلميع البولش')">احجز الآن</button>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">🛡️</div>
+      <div class="service-name">طبقة السيراميك</div>
+      <div class="service-desc">حماية دائمة للسيارة من الأشعة فوق البنفسجية والأوساخ. ضمان 2 سنة.</div>
+      <div class="service-price">
+        <div>
+          <div class="price-tag">850 ر.س</div>
+          <div class="price-unit">/ جلسة واحدة</div>
+        </div>
+        <button class="service-book-btn" onclick="scrollToBooking('السيراميك')">احجز الآن</button>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">🌿</div>
+      <div class="service-name">غسيل بالبخار</div>
+      <div class="service-desc">تنظيف عميق بتقنية البخار الساخن لإزالة البكتيريا والروائح من الداخل.</div>
+      <div class="service-price">
+        <div>
+          <div class="price-tag">160 ر.س</div>
+          <div class="price-unit">/ جلسة واحدة</div>
+        </div>
+        <button class="service-book-btn" onclick="scrollToBooking('البخار')">احجز الآن</button>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon-wrap">🚗</div>
+      <div class="service-name">خدمة البيت</div>
+      <div class="service-desc">نأتي إليك أينما كنت! خدمة الغسيل المتنقلة في منزلك أو مكان عملك.</div>
+      <div class="service-price">
+        <div>
+          <div class="price-tag">180 ر.س</div>
+          <div class="price-unit">/ زيارة واحدة</div>
+        </div>
+        <button class="service-book-btn" onclick="scrollToBooking('خدمة البيت')">احجز الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-bg"></div>
+  <div class="section-header reveal">
+    <div class="section-tag">📅 المواعيد</div>
+    <h2 class="section-title">احجز <span>موعدك</span></h2>
+    <p class="section-desc">اختر الخدمة والوقت المناسب لك ونحن نتكفل بالباقي</p>
+  </div>
+  <div class="booking-container">
+    <div class="booking-form reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">👤 الاسم الكامل</label>
+          <input type="text" class="form-input" id="inp-name" placeholder="أدخل اسمك الكريم">
+        </div>
+        <div class="form-group">
+          <label class="form-label">📱 رقم الجوال</label>
+          <input type="tel" class="form-input" id="inp-phone" placeholder="05XXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">🚗 نوع السيارة</label>
+          <input type="text" class="form-input" id="inp-car" placeholder="مثال: تويوتا كامري 2022">
+        </div>
+        <div class="form-group">
+          <label class="form-label">📍 الفرع</label>
+          <select class="form-select" id="inp-branch">
+            <option value="">اختر الفرع</option>
+            <option>الرياض - العليا</option>
+            <option>الرياض - النخيل</option>
+            <option>جدة - الشاطئ</option>
+            <option>جدة - السلامة</option>
+            <option>مكة المكرمة</option>
+            <option>المدينة المنورة</option>
+            <option>الدمام - الكورنيش</option>
+            <option>الأحساء</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">✨ نوع الخدمة</label>
+          <select class="form-select" id="inp-service">
+            <option value="">اختر الخدمة</option>
+            <option>غسيل خارجي سريع - 35 ر.س</option>
+            <option>الباقة المتكاملة - 120 ر.س</option>
+            <option>تلميع البولش - 280 ر.س</option>
+            <option>طبقة السيراميك - 850 ر.س</option>
+            <option>غسيل بالبخار - 160 ر.س</option>
+            <option>خدمة البيت - 180 ر.س</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📅 التاريخ</label>
+          <input type="date" class="form-input" id="inp-date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">⏰ اختر الوقت المناسب</label>
+        <div class="time-slots">
+          <div class="time-slot" onclick="selectTime(this)">08:00 ص</div>
+          <div class="time-slot" onclick="selectTime(this)">09:00 ص</div>
+          <div class="time-slot booked">10:00 ص</div>
+          <div class="time-slot" onclick="selectTime(this)">11:00 ص</div>
+          <div class="time-slot" onclick="selectTime(this)">12:00 م</div>
+          <div class="time-slot booked">01:00 م</div>
+          <div class="time-slot" onclick="selectTime(this)">02:00 م</div>
+          <div class="time-slot" onclick="selectTime(this)">03:00 م</div>
+          <div class="time-slot" onclick="selectTime(this)">04:00 م</div>
+          <div class="time-slot booked">05:00 م</div>
+          <div class="time-slot" onclick="selectTime(this)">06:00 م</div>
+          <div class="time-slot" onclick="selectTime(this)">07:00 م</div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:16px;">
+        <label class="form-label">📝 ملاحظات إضافية</label>
+        <textarea class="form-textarea" id="inp-notes" placeholder="أي طلبات خاصة أو ملاحظات..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitBooking()">
+        <span>✅</span> تأكيد الحجز
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">🖼️ المعرض</div>
+    <h2 class="section-title">معرض <span>الصور والفيديوهات</span></h2>
+    <p class="section-desc">شاهد نتائج عملنا الاحترافي قبل وبعد التنظيف</p>
+  </div>
+  <div class="gallery-tabs reveal">
+    <button class="gallery-tab active" onclick="filterGallery(this,'all')">الكل</button>
+    <button class="gallery-tab" onclick="filterGallery(this,'before-after')">قبل وبعد</button>
+    <button class="gallery-tab" onclick="filterGallery(this,'ceramic')">السيراميك</button>
+    <button class="gallery-tab" onclick="filterGallery(this,'steam')">البخار</button>
+    <button class="gallery-tab" onclick="filterGallery(this,'video')">🎬 فيديوهات</button>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-1">
+        <span>🚗</span>
+        <span class="gallery-label">تلميع سيارة بورش</span>
+      </div>
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-2">
+        <span>✨</span>
+        <span class="gallery-label">قبل وبعد الغسيل</span>
+      </div>
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-video">
+        <div class="video-play">▶</div>
+        <span class="gallery-label">غسيل السيراميك</span>
+        <div class="video-badge">🎬 فيديو</div>
+      </div>
+      <div class="gallery-overlay">▶</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-3">
+        <span>🛡️</span>
+        <span class="gallery-label">طبقة السيراميك</span>
+      </div>
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-4">
+        <span>🌿</span>
+        <span class="gallery-label">غسيل بالبخار</span>
+      </div>
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-video">
+        <div class="video-play">▶</div>
+        <span class="gallery-label">تفصيل داخلي</span>
+        <div class="video-badge">🎬 فيديو</div>
+      </div>
+      <div class="gallery-overlay">▶</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-5">
+        <span>💎</span>
+        <span class="gallery-label">تلميع الإطارات</span>
+      </div>
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-1">
+        <span>🏎️</span>
+        <span class="gallery-label">خدمة سيارة فيراري</span>
+      </div>
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner gi-video">
+        <div class="video-play">▶</div>
+        <span class="gallery-label">رحلة الغسيل الكامل</span>
+        <div class="video-badge">🎬 فيديو</div>
+      </div>
+      <div class="gallery-overlay">▶</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches">
+  <div class="section-header reveal">
+    <div class="section-tag">📍 فروعنا</div>
+    <h2 class="section-title">فروعنا في <span>المملكة</span></h2>
+    <p class="section-desc">12 فرع منتشر في أكبر مدن المملكة العربية السعودية لخدمتك</p>
+  </div>
+  <div class="branches-layout">
+    <div class="branches-list reveal">
+      <div class="branch-card active" onclick="selectBranch(this)">
+        <div class="branch-num">01</div>
+        <div class="branch-info">
+          <div class="branch-name">الرياض - حي العليا</div>
+          <div class="branch-address">📍 شارع العليا العام، برج المملكة</div>
+          <div class="branch-hours">🕐 يفتح: 7ص - 11م • يومياً</div>
+        </div>
+        <div class="branch-status">
+          <div class="status-open">🟢 مفتوح</div>
+          <button class="branch-nav-btn">🗺️ الاتجاهات</button>
+        </div>
+      </div>
+      <div class="branch-card" onclick="selectBranch(this)">
+        <div class="branch-num">02</div>
+        <div class="branch-info">
+          <div class="branch-name">الرياض - حي النخيل</div>
+          <div class="branch-address">📍 شارع خريص، مجمع النخيل</div>
+          <div class="branch-hours">🕐 يفتح: 7ص - 11م • يومياً</div>
+        </div>
+        <div class="branch-status">
+          <div class="status-open">🟢 مفتوح</div>
+          <button class="branch-nav-btn">🗺️ الاتجاهات</button>
+        </div>
+      </div>
+      <div class="branch-card" onclick="selectBranch(this)">
+        <div class="branch-num">03</div>
+        <div class="branch-info">
+          <div class="branch-name">جدة - حي الشاطئ</div>
+          <div class="branch-address">📍 كورنيش جدة الشمالي</div>
+          <div class="branch-hours">🕐 يفتح: 8ص - 12م • يومياً</div>
+        </div>
+        <div class="branch-status">
+          <div class="status-open">🟢 مفتوح</div>
+          <button class="branch-nav-btn">🗺️ الاتجاهات</button>
+        </div>
+      </div>
+      <div class="branch-card" onclick="selectBranch(this)">
+        <div class="branch-num">04</div>
+        <div class="branch-info">
+          <div class="branch-name">الدمام - الكورنيش</div>
+          <div class="branch-address">📍 كورنيش الدمام، طريق الملك فهد</div>
+          <div class="branch-hours">🕐 يفتح: 7ص - 11م • يومياً</div>
+        </div>
+        <div class="branch-status">
+          <div class="status-open">🟢 مفتوح</div>
+          <button class="branch-nav-btn">🗺️ الاتجاهات</button>
+        </div>
+      </div>
+      <div class="branch-card" onclick="selectBranch(this)">
+        <div class="branch-num">05</div>
+        <div class="branch-info">
+          <div class="branch-name">مكة المكرمة</div>
+          <div class="branch-address">📍 شارع أجياد، قرب الحرم المكي</div>
+          <div class="branch-hours">🕐 يفتح: 8ص - 10م • يومياً</div>
+        </div>
+        <div class="branch-status">
+          <div class="status-open">🟢 مفتوح</div>
+          <button class="branch-nav-btn">🗺️ الاتجاهات</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Visual -->
+    <div class="map-container reveal">
+      <div class="map-visual">
+        <div class="map-grid-lines"></div>
+        <div class="saudi-map">
+          <span class="saudi-outline">🗺️</span>
+        </div>
+        <div class="map-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-label">الرياض - العليا</div>
+        </div>
+        <div class="map-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-label">الرياض - النخيل</div>
+        </div>
+        <div class="map-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-label">جدة</div>
+        </div>
+        <div class="map-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-label">الدمام</div>
+        </div>
+        <div class="map-pin">
+          <div class="pin-dot"></div>
+          <div class="pin-label">مكة المكرمة</div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <div class="map-legend-text">
+          <span>📍</span> فروعنا المنتشرة في المملكة
+        </div>
+        <div class="map-count">12 فرع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-bg"></div>
+  <div class="section-header reveal">
+    <div class="section-tag">💬 التواصل</div>
+    <h2 class="section-title">تواصل <span>معنا</span></h2>
+    <p class="section-desc">فريقنا جاهز للإجابة على استفساراتك وتقديم المساعدة على مدار الساعة</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <a href="tel:+966500000000" class="contact-card">
+        <div class="contact-icon ci-phone">📞</div>
+        <div>
+          <div class="contact-detail-label">اتصل بنا</div>
+          <div class="contact-detail-value">920-000-000</div>
+        </div>
+      </a>
+      <a href="https://wa.me/966500000000" class="contact-card">
+        <div class="contact-icon ci-whatsapp">💬</div>
+        <div>
+          <div class="contact-detail-label">واتساب</div>
+          <div class="contact-detail-value">0500 000 000</div>
+        </div>
+      </a>
+      <a href="mailto:info@lam3ah.sa" class="contact-card">
+        <div class="contact-icon ci-email">📧</div>
+        <div>
+          <div class="contact-detail-label">البريد الإلكتروني</div>
+          <div class="contact-detail-value">info@lam3ah.sa</div>
+        </div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon ci-insta">📸</div>
+        <div>
+          <div class="contact-detail-label">إنستقرام</div>
+          <div class="contact-detail-value">@lam3ah_carwash</div>
+        </div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon ci-snap">👻</div>
+        <div>
+          <div class="contact-detail-label">سناب شات</div>
+          <div class="contact-detail-value">@lam3ah.ksa</div>
+        </div>
+      </a>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <div class="contact-form-title">💌 أرسل رسالة</div>
+      <div class="contact-form-grid">
+        <div class="form-group">
+          <label class="form-label">👤 الاسم</label>
+          <input type="text" class="form-input" placeholder="اسمك الكريم">
+        </div>
+        <div class="form-group">
+          <label class="form-label">📱 الجوال</label>
+          <input type="tel" class="form-input" placeholder="05XXXXXXXX">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">📧 البريد الإلكتروني</label>
+        <input type="email" class="form-input" placeholder="example@email.com">
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">📋 موضوع الرسالة</label>
+        <select class="form-select">
+          <option>استفسار عن خدمة</option>
+          <option>شكوى</option>
+          <option>اقتراح</option>
+          <option>طلب عرض أسعار</option>
+          <option>شراكة تجارية</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">✍️ رسالتك</label>
+        <textarea class="form-textarea" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitContact()">
+        <span>🚀</span> إرسال الرسالة
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="logo">لمعة <span>CAR WASH PRO</span></div>
+      <p class="footer-desc">شركة لمعة لغسيل السيارات — نقدم أفضل خدمات التنظيف والحماية بأيدي محترفين وبأحدث التقنيات في المملكة العربية السعودية.</p>
+      <div class="social-links">
+        <div class="social-link">📸</div>
+        <div class="social-link">👻</div>
+        <div class="social-link">🐦</div>
+        <div class="social-link">▶️</div>
+        <div class="social-link">💬</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">روابط سريعة</div>
+      <div class="footer-links">
+        <a href="#hero">🏠 الرئيسية</a>
+        <a href="#services">✨ الخدمات</a>
+        <a href="#booking">📅 الحجز</a>
+        <a href="#gallery">🖼️ المعرض</a>
+        <a href="#branches">📍 الفروع</a>
+        <a href="#contact">💬 التواصل</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">خدماتنا</div>
+      <div class="footer-links">
+        <a href="#services">💧 غسيل سريع</a>
+        <a href="#services">⭐ الباقة المتكاملة</a>
+        <a href="#services">🏆 تلميع البولش</a>
+        <a href="#services">🛡️ طبقة السيراميك</a>
+        <a href="#services">🌿 غسيل بالبخار</a>
+        <a href="#services">🚗 خدمة البيت</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">الفروع الرئيسية</div>
+      <div class="footer-links">
+        <a href="#branches">📍 الرياض - العليا</a>
+        <a href="#branches">📍 الرياض - النخيل</a>
+        <a href="#branches">📍 جدة - الشاطئ</a>
+        <a href="#branches">📍 الدمام - الكورنيش</a>
+        <a href="#branches">📍 مكة المكرمة</a>
+        <a href="#branches">📍 المدينة المنورة</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 <span>لمعة</span> لغسيل السيارات — جميع الحقوق محفوظة</div>
+    <div class="footer-copy">صُنع بـ ❤️ في <span>المملكة العربية السعودية 🇸🇦</span></div>
+  </div>
+</footer>
+
+<!-- Notification -->
+<div class="notification" id="notification"></div>
+
+<script>
+  // Water drops
+  function createDrops() {
+    const container = document.getElementById('drops-container');
+    for (let i = 0; i < 18; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'drop';
+      drop.style.cssText = `
+        left: ${Math.random() * 100}%;
+        height: ${20 + Math.random() * 60}px;
+        animation-duration: ${3 + Math.random() * 5}s;
+        animation-delay: ${Math.random() * 5}s;
+        opacity: 0;
+      `;
+      container.appendChild(drop);
+    }
+  }
+  createDrops();
+
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const suffix = target >= 1000 ? '+' : (el.closest('.stat').querySelector('.stat-label').textContent.includes('%') ? '%' : '+');
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current).toLocaleString('ar-SA') + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 20);
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.closest('#hero')) animateCounters();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Hero stats counter trigger
+  setTimeout(animateCounters, 800);
+
+  // Header scroll
+  window.addEventListener('scroll', () => {
+    const h = document.getElementById('header');
+    if (window.scrollY > 50) {
+      h.style.padding = '12px 40px';
+      h.style.background = 'rgba(10,22,40,0.95)';
+    } else {
+      h.style.padding = '16px 40px';
+      h.style.background = 'rgba(10,22,40,0.85)';
+    }
+  });
+
+  // Time slot selection
+  let selectedTime = '';
+  function selectTime(el) {
+    if (el.classList.contains('booked')) return;
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    selectedTime = el.textContent;
+  }
+
+  // Booking submit
+  function submitBooking() {
+    const name = document.getElementById('inp-name').value;
+    const phone = document.getElementById('inp-phone').value;
+    const service = document.getElementById('inp-service').value;
+    const branch = document.getElementById('inp-branch').value;
+    const date = document.getElementById('inp-date').value;
+
+    if (!name || !phone || !service || !branch || !date || !selectedTime) {
+      showNotification('⚠️ يرجى تعبئة جميع الحقول واختيار الوقت');
+      return;
+    }
+    showNotification(`✅ تم تأكيد حجزك! ${name} — ${service} — ${selectedTime}`);
+    // Reset
+    ['inp-name','inp-phone','inp-car','inp-notes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('inp-service').value = '';
+    document.getElementById('inp-branch').value = '';
+    document.getElementById('inp-date').value = '';
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+    selectedTime = '';
+  }
+
+  // Contact submit
+  function submitContact() {
+    showNotification('📩 تم إرسال رسالتك بنجاح! سنتواصل معك قريباً');
+  }
+
+  // Notification
+  function showNotification(msg) {
+    const n = document.getElementById('notification');
+    n.textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 4000);
+  }
+
+  // Scroll to booking with pre-selected service
+  function scrollToBooking(service) {
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const sel = document.getElementById('inp-service');
+      for (let opt of sel.options) {
+        if (opt.text.includes(service)) { sel.value = opt.value; break; }
+      }
+    }, 500);
+  }
+
+  // Gallery tabs
+  function filterGallery(btn, filter) {
+    document.querySelectorAll('.gallery-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    showNotification(`🖼️ عرض: ${btn.textContent}`);
+  }
+
+  // Branch selection
+  function selectBranch(card) {
+    document.querySelectorAll('.branch-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  }
+
+  // Set min date for booking
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('inp-date').min = today;
+
+  // Mobile menu
+  function toggleMobileMenu() {
+    showNotification('📱 القائمة: الخدمات • الحجز • المعرض • الفروع • التواصل');
+  }
+</script>
+</body>
+</html>
